@@ -4,6 +4,7 @@ import type { Resource } from '../types';
 type ResourceCardProps = {
   resource: Resource;
   isFavorite: boolean;
+  note?: string;
   disabled?: boolean;
   onToggle: () => void;
   onOpen: () => void;
@@ -19,6 +20,9 @@ export default function ResourceCard(props: ResourceCardProps) {
       <Text style={props.isFavorite ? styles.statusOn : styles.statusOff}>
         {props.isFavorite ? 'В обраному' : 'Не в обраному'}
       </Text>
+      {props.note ? (
+        <Text style={styles.note}>Примітка: {props.note}</Text>
+      ) : null}
       <Pressable
         onPress={props.onToggle}
         disabled={props.disabled}
@@ -46,6 +50,7 @@ const styles = StyleSheet.create({
   meta: { fontSize: 16, color: '#4B5563', marginTop: 4 },
   statusOff: { fontSize: 16, color: '#4B5563', marginTop: 8 },
   statusOn: { fontSize: 18, fontWeight: '700', color: '#166534', marginTop: 8 },
+  note: { fontSize: 15, color: '#1F2937', marginTop: 6, fontStyle: 'italic' },
   button: {
     backgroundColor: '#4F46E5',
     padding: 12,
