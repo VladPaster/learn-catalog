@@ -264,7 +264,7 @@ export default function App() {
           style={styles.avatar}
           accessibilityLabel="Аватар програми"
         />
-        <Text style={styles.header}>Каталог навчання (ЛР 8)</Text>
+        <Text style={styles.header}>Мій каталог навчання</Text>
       </View>
 
       {readStatus === 'loading' && (
